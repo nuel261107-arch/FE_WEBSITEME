@@ -1,0 +1,504 @@
+/* Membuat lapisan gelap yang menampung dialog detail destinasi. */
+.detail-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    overflow-y: auto;
+    padding: 12px;
+    z-index: 9999;
+}
+
+/* Menyembunyikan lapisan dialog saat detail tidak ditampilkan. */
+.detail-modal-overlay.hidden {
+    display: none;
+}
+
+/* Mengatur lebar dan scroll isi dialog detail. */
+.detail-modal-box {
+    width: min(600px, 100%);
+    max-height: 90vh;
+    margin: auto;
+    background: white;
+    border-radius: 20px;
+    overflow-y: auto;
+    position: relative;
+}
+
+/* Menampilkan foto utama selebar bagian atas dialog. */
+.detail-main-image {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+/* Menempatkan tombol tutup di atas gambar dialog detail. */
+#detailClose {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 50%;
+    background: white;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* Menyusun thumbnail foto dan mengizinkan scroll horizontal. */
+.detail-gallery {
+    display: flex;
+    gap: 10px;
+    padding: 12px 25px;
+    overflow-x: auto;
+}
+
+/* Menetapkan ukuran thumbnail yang dapat dipilih pada dialog. */
+.detail-gallery img {
+    width: 100px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Memberi jarak dalam pada bagian teks dan informasi detail. */
+.detail-body {
+    padding: 20px 30px 30px;
+}
+
+/* Menata nama destinasi sebagai judul utama dialog. */
+.detail-body h2 {
+    font-family: "DM Serif Display", serif;
+    font-size: 36px;
+    margin: 12px 0;
+    color: #174f42;
+}
+
+/* Menata subjudul deskripsi dan review di dialog detail. */
+.detail-body h3 {
+    color: #174f42;
+    margin-top: 25px;
+}
+
+/* Menyusun informasi lokasi dan rating secara sejajar. */
+.detail-location-rating {
+    display: flex;
+    gap: 50px;
+    margin: 20px 0;
+}
+
+/* Menjajarkan ikon dengan label lokasi atau rating. */
+.detail-location-rating div {
+    display: flex;
+    gap: 8px;
+}
+
+/* Menampilkan label kecil pada ringkasan dan detail destinasi. */
+.detail-location-rating small,
+.detail-info small {
+    display: block;
+    color: #777;
+    margin-bottom: 4px;
+}
+
+/* Menonjolkan nilai lokasi, rating, dan data destinasi. */
+.detail-location-rating b,
+.detail-info b {
+    color: #174f42;
+}
+
+/* Menyusun informasi harga, alamat, jam buka, dan kategori. */
+.detail-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    background: #eef7f2;
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 25px;
+}
+
+/* Menyusun ikon dan teks untuk setiap item informasi. */
+.detail-info div {
+    display: flex;
+    gap: 10px;
+}
+
+/* Mempertahankan baris baru pada nilai informasi panjang. */
+.detail-info b {
+    white-space: pre-line;
+}
+
+/* Menyusun tombol peta dan berbagi di bawah informasi destinasi. */
+.detail-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+/* Menyamakan ukuran dan bentuk tombol aksi pada dialog detail. */
+.detail-buttons button {
+    padding: 13px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* Memberi gaya aksen pada tombol pembuka peta destinasi. */
+#detailMaps {
+    flex: 1;
+    border: none;
+    background: #f5c542;
+    color: #174f42;
+}
+
+/* Menata tombol untuk membagikan tautan destinasi. */
+#detailShare {
+    flex: 1;
+    border: 1px solid #174f42;
+    background: white;
+    color: #174f42;
+}
+
+/* Mengubah tata letak dialog detail menjadi lebih nyaman di ponsel. */
+@media (max-width: 600px) {
+    /* Memaksimalkan ruang dialog dengan mengurangi padding overlay. */
+    .detail-modal-overlay { padding: 10px; }
+
+    /* Membuat dialog detail hampir selebar viewport ponsel. */
+    .detail-modal-box {
+        width: 100%;
+        max-height: calc(100vh - 20px);
+        border-radius: 16px;
+    }
+
+    /* Mengurangi tinggi gambar utama pada dialog kecil. */
+    .detail-main-image {
+        height: 220px;
+    }
+
+    /* Mengurangi padding isi dialog pada breakpoint ponsel. */
+    .detail-body {
+        padding: 20px;
+    }
+
+    /* Mengecilkan judul destinasi agar tidak mendominasi layar. */
+    .detail-body h2 {
+        font-size: 28px;
+    }
+
+    /* Membungkus lokasi dan rating jika ruang horizontal terbatas. */
+    .detail-location-rating {
+        flex-wrap: wrap;
+        gap: 16px 20px;
+    }
+
+    /* Menumpuk informasi destinasi menjadi satu kolom di ponsel. */
+    .detail-info {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        padding: 16px;
+    }
+
+    /* Menumpuk tombol aksi agar masing-masing mudah disentuh. */
+    .detail-buttons {
+        flex-direction: column;
+    }
+}
+
+/* ===== Login / Daftar ===== */
+/* Menyediakan overlay dan area scroll untuk form login/daftar. */
+.auth-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(0, 20, 16, .75);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+/* Menyembunyikan overlay auth atau field nama saat tidak diperlukan. */
+.auth-overlay.hidden,
+#namaField.hidden {
+    display: none;
+}
+
+/* Membatasi lebar dan tinggi panel login agar tetap dapat di-scroll. */
+.auth-box {
+    position: relative;
+    width: 380px;
+    max-width: 100%;
+    max-height: calc(100vh - 40px);
+    margin: auto;
+    overflow-y: auto;
+    background: white;
+    border-radius: 16px;
+    padding: 28px;
+}
+
+/* Menempatkan tombol tutup pada sudut panel auth. */
+.auth-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    background: transparent;
+    border: 0;
+    font-size: 26px;
+    color: #174f42;
+    cursor: pointer;
+}
+
+/* Menyusun pilihan mode login dan daftar berdampingan. */
+.auth-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+/* Membuat tiap tombol mode auth berbagi lebar yang sama. */
+.auth-tab {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #dfe8e1;
+    background: white;
+    color: #56736a;
+    border-radius: 999px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Menandai mode login/daftar yang sedang dipilih. */
+.auth-tab.active {
+    background: #075b49;
+    border-color: #075b49;
+    color: white;
+}
+
+/* Menata label pada setiap field formulir autentikasi. */
+#authForm label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin: 12px 0 6px;
+}
+
+/* Membuat field autentikasi memenuhi lebar panel. */
+#authForm input {
+    width: 100%;
+    border: 1px solid #dce7e0;
+    border-radius: 8px;
+    padding: 11px;
+    font: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+/* Menandai field auth yang sedang aktif diisi. */
+#authForm input:focus {
+    border-color: #1d6b57;
+}
+
+/* Membuat tombol submit auth memenuhi lebar panel. */
+#authSubmit {
+    width: 100%;
+    margin-top: 6px;
+    border: 0;
+    background: #075b49;
+    color: white;
+    border-radius: 8px;
+    padding: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Menyediakan ruang untuk pesan error atau hasil autentikasi. */
+.auth-message {
+    min-height: 18px;
+    margin: 10px 0 8px;
+    font-size: 12px;
+    color: #c54848;
+}
+
+/* Mengubah warna pesan auth saat proses berhasil. */
+.auth-message.ok {
+    color: #18704f;
+}
+
+
+
+/* ===== Form dan daftar review di popup detail ===== */
+/* Menyusun field form review secara vertikal dengan jarak teratur. */
+.review-form {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+/* Menata label rating dan kontrolnya dalam susunan bertingkat. */
+.review-form label { font-size: 12px; font-weight: 700; display: grid; gap: 6px; }
+
+/* Menyamakan gaya pemilihan rating dan input komentar. */
+.review-form select,
+.review-form textarea {
+    border: 1px solid #dce7e0;
+    border-radius: 8px;
+    padding: 10px;
+    font: inherit;
+    font-size: 13px;
+}
+
+/* Menata tombol untuk mengirim review baru. */
+.review-form button {
+    border: 0;
+    background: #075b49;
+    color: white;
+    border-radius: 8px;
+    padding: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Menonjolkan tombol login untuk pengunjung yang belum masuk. */
+.review-login button {
+    border: 0;
+    background: transparent;
+    color: #075b49;
+    font-weight: 700;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* Menata pesan saat destinasi belum memiliki review. */
+.review-kosong { color: #7b8c85; font-size: 13px; }
+
+/* Memisahkan dan memberi jarak pada setiap review pengunjung. */
+.review-item {
+    border-top: 1px solid #e4ebe6;
+    padding: 12px 0;
+    font-size: 13px;
+}
+
+/* Menata isi komentar pada setiap review. */
+.review-item p { margin: 6px 0 0; color: #455b54; }
+/* Menampilkan waktu review dengan teks sekunder. */
+.review-item small { color: #8a9d95; margin-left: 10px; }
+/* Menampilkan rating review sebagai deretan bintang. */
+.review-bintang { color: #e0a800; margin-left: 10px; }
+
+/* Membungkus nama, rating, dan tanggal saat ruang tidak cukup. */
+.review-item > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px; }
+/* Merapatkan jarak metadata review setelah baris dapat membungkus. */
+.review-item small,
+.review-bintang { margin-left: 4px; }
+
+/* Mengizinkan konten item informasi menyusut tanpa meluber. */
+.detail-info span { min-width: 0; }
+/* Mematahkan alamat atau kata panjang agar tetap di dalam dialog. */
+.detail-info b,
+.detail-location-rating b,
+.detail-body p { overflow-wrap: anywhere; }
+
+/* Membatasi area tombol akun agar navbar bisa menyusut. */
+.nav-right {
+    min-width: 0;
+    margin-left: auto;
+}
+
+/* Mengecilkan jarak navbar dan panel auth pada layar ponsel. */
+@media (max-width: 650px) {
+    /* Merapatkan tombol akun agar tetap muat di samping logo. */
+    .nav-right { gap: 8px; }
+    /* Memendekkan sapaan panjang tanpa memaksa navbar melebar. */
+    .nav-user {
+        max-width: 88px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    /* Mengecilkan padding tombol akun pada ponsel. */
+    .login-btn { padding: 8px 12px; }
+    /* Memberi ruang layar lebih besar untuk panel auth. */
+    .auth-overlay { padding: 12px; }
+    /* Mengurangi padding panel auth pada layar kecil. */
+    .auth-box { padding: 24px 20px; }
+}
+
+/* Menata ulang padding dialog dan kontrol akun di layar sangat kecil. */
+@media (max-width: 400px) {
+    /* Mengurangi padding isi dialog agar area teks lebih luas. */
+    .detail-body { padding: 16px; }
+    /* Merapatkan sisi galeri thumbnail pada ponsel kecil. */
+    .detail-gallery { padding-inline: 16px; }
+    /* Mengurangi padding panel informasi pada layar kecil. */
+    .detail-info { padding: 14px; }
+    /* Merapatkan kontrol akun di navbar ekstra kecil. */
+    .nav-right { gap: 6px; }
+    /* Memadatkan tombol akun agar tetap muat di navbar sempit. */
+    .login-btn { padding: 7px 10px; }
+}
+
+/* Menampilkan foto galeri terpilih sebagai lightbox di atas halaman. */
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(0, 20, 16, .88);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+}
+
+/* Menyembunyikan lightbox saat tidak ada foto yang dipilih. */
+.modal.hidden { display: none; }
+
+/* Menjaga foto lightbox berada dalam batas viewport. */
+.modal img {
+    max-width: 90vw;
+    max-height: calc(100vh - 96px);
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.5);
+}
+
+/* Menempatkan judul foto di bagian bawah lightbox. */
+.modal p {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 15px;
+    margin: 0;
+    color: white;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* Menempatkan kontrol tutup di sudut lightbox. */
+.modal-close {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    color: white;
+    background: transparent;
+    border: 0;
+    font-size: 35px;
+    cursor: pointer;
+}
+
+/* Menyesuaikan ruang lightbox pada viewport ponsel. */
+@media (max-width: 650px) {
+    /* Mengurangi padding di sekeliling foto pada layar kecil. */
+    .modal { padding: 16px; }
+    /* Membatasi tinggi foto agar tidak memenuhi seluruh layar ponsel. */
+    .modal img { max-width: 100%; max-height: calc(100vh - 80px); }
+    /* Mendekatkan tombol tutup ke sudut layar kecil. */
+    .modal-close { top: 10px; right: 14px; }
+}
+

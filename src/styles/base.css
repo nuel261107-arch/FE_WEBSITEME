@@ -1,0 +1,29 @@
+/* Memuat keluarga font yang dipakai di seluruh website. */
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&family=Playball&display=swap');
+
+/* Membuat ukuran elemen menghitung padding dan border di dalam dimensinya. */
+* { box-sizing: border-box; }
+
+/* Mengaktifkan scroll halus untuk navigasi ke anchor halaman. */
+html { scroll-behavior: smooth; }
+
+/* Menentukan tipografi, warna teks, dan latar dasar aplikasi. */
+body {
+    margin: 0;
+    font-family: "Inter", sans-serif;
+    background: #f7faf7;
+    color: #174f42;
+}
+
+/* Memastikan aplikasi memenuhi tinggi minimal satu layar. */
+#root { min-height: 100vh; }
+
+/* Mencegah gambar dan video melampaui lebar wadahnya. */
+img,
+video { max-width: 100%; }
+
+/* Menjaga kontrol formulir agar tidak melebar keluar dari kolom. */
+input,
+select,
+textarea { max-width: 100%; }
+

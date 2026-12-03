@@ -55,7 +55,7 @@ export default function DestinasiSection({
 
       <div className="destination-grid">
         {hasil.length === 0 && (
-          <p style={{ gridColumn: '1/-1', textAlign: 'center', color: '#81928c' }}>
+          <p className="empty-state">
             Destinasi tidak ditemukan.
           </p>
         )}

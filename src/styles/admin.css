@@ -1,0 +1,218 @@
+/* ===== Dashboard admin ===== */
+/* Membatasi lebar halaman admin dan memberi ruang tepi. */
+.admin-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+/* Menyusun judul dashboard dan kontrol akun admin. */
+.admin-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+/* Mengatur tipografi judul dashboard. */
+.admin-top h1 {
+    font-family: "DM Serif Display", serif;
+    font-size: 30px;
+    margin: 0;
+}
+
+/* Mengelompokkan nama admin dan tombol navigasi akun. */
+.admin-top > div { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; }
+
+/* Membungkus nama admin yang panjang tanpa memperlebar header. */
+.admin-top > div span { min-width: 0; max-width: 180px; overflow-wrap: anywhere; }
+
+/* Menata tombol sekunder pada dashboard admin. */
+.btn-garis {
+    border: 1px solid #075b49;
+    background: white;
+    color: #075b49;
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Memberi jarak tombol sekunder yang tampil berdampingan. */
+.btn-garis.gelap { margin-left: 8px; }
+
+/* Menata tombol aksi utama pada dashboard. */
+.btn-hijau {
+    border: 0;
+    background: #075b49;
+    color: white;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* Menyusun tab modul admin dan mengizinkannya turun baris. */
+.admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+
+/* Menyamakan bentuk tombol perpindahan tab dashboard. */
+.admin-tabs button {
+    border: 1px solid #dfe8e1;
+    background: white;
+    color: #56736a;
+    border-radius: 999px;
+    padding: 9px 18px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+/* Menandai tab admin yang sedang dibuka. */
+.admin-tabs button.active { background: #075b49; border-color: #075b49; color: white; }
+
+/* Membuat panel dasar untuk formulir dan tabel admin. */
+.admin-card {
+    background: white;
+    border: 1px solid #e3ebe5;
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 6px 18px rgba(21, 73, 58, .06);
+}
+
+/* Menata judul panel di dalam dashboard. */
+.admin-card h2 { font-size: 22px; margin-bottom: 14px; }
+
+/* Memusatkan pesan akses ditolak untuk pengguna non-admin. */
+.admin-tolak { max-width: 420px; margin: 80px auto; text-align: center; }
+
+/* Menyusun field form admin dalam dua kolom. */
+.admin-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+/* Membuat judul dan field lebar memenuhi seluruh kolom form. */
+.admin-form h2, .admin-form .lebar { grid-column: 1 / -1; }
+
+/* Menempatkan label di atas masing-masing kontrol form admin. */
+.admin-form label { display: grid; gap: 6px; font-size: 12px; font-weight: 700; }
+
+/* Menyamakan kontrol input di form, daftar, dan item admin. */
+.admin-form input,
+.admin-form select,
+.admin-form textarea,
+.admin-baris input,
+.admin-item textarea,
+.admin-item select {
+    border: 1px solid #dce7e0;
+    border-radius: 8px;
+    padding: 10px;
+    font: inherit;
+    font-size: 13px;
+    width: 100%;
+}
+
+/* Meratakan checkbox dan labelnya pada satu baris. */
+.admin-form .admin-centang { display: flex; align-items: center; gap: 8px; align-self: end; }
+/* Mengembalikan ukuran checkbox agar tidak memenuhi baris. */
+.admin-form .admin-centang input { width: auto; }
+
+/* Menampilkan validasi atau kesalahan pada form admin. */
+.admin-error { color: #c54848; font-size: 12px; margin-left: 10px; }
+
+/* Menyusun input dan tombol aksi admin dalam satu baris. */
+.admin-baris { display: flex; gap: 10px; margin-bottom: 8px; }
+/* Memperluas input agar mengisi sisa ruang baris. */
+.admin-baris input { flex: 1; }
+
+/* Membatasi scroll horizontal tabel agar tidak meluapkan halaman. */
+.admin-tabel { overflow-x: auto; }
+
+/* Mengikuti lebar panel untuk tabel sederhana seperti daftar kategori. */
+.admin-tabel table { width: 100%; min-width: 100%; border-collapse: collapse; font-size: 13px; }
+
+/* Menjaga kolom tabel destinasi dan review tetap terbaca di viewport sempit. */
+.admin-tabel--wide table { min-width: 640px; }
+
+/* Menata jarak dan garis pemisah pada sel tabel admin. */
+.admin-tabel th,
+.admin-tabel td {
+    text-align: left;
+    padding: 10px 8px;
+    border-bottom: 1px solid #eef3ef;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+/* Membedakan teks kepala tabel dari isi tabel. */
+.admin-tabel th { color: #70877e; font-size: 12px; }
+
+/* Menata tombol aksi berukuran kecil di tabel admin. */
+.btn-kecil {
+    border: 1px solid #075b49;
+    background: white;
+    color: #075b49;
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    margin-right: 6px;
+}
+
+/* Memberi warna peringatan pada aksi hapus. */
+.btn-kecil.merah { border-color: #c54848; color: #c54848; }
+
+/* Menyusun foto admin dalam grid yang menyesuaikan lebar wadah. */
+.admin-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+/* Membuat gambar pada pengelola galeri memenuhi kartu foto. */
+.admin-foto img { width: 100%; height: 110px; object-fit: cover; border-radius: 8px; }
+/* Menata keterangan singkat di bawah foto admin. */
+.admin-foto p { font-size: 12px; margin: 6px 0; }
+
+/* Memisahkan setiap item review atau pertanyaan di panel admin. */
+.admin-item { border-top: 1px solid #e4ebe6; padding: 14px 0; display: grid; gap: 8px; }
+/* Menyusun metadata dan kontrol status pada bagian atas item. */
+.admin-item-atas { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+/* Menggunakan ruang sisa untuk informasi waktu atau pengirim. */
+.admin-item-atas small { color: #8a9d95; flex: 1; }
+/* Membiarkan pilihan status mengikuti lebar kontennya. */
+.admin-item-atas select { width: auto; }
+/* Merapikan paragraf isi item admin. */
+.admin-item p { margin: 0; font-size: 13px; }
+/* Membedakan balasan admin dari isi pertanyaan/review. */
+.admin-balasan { background: #eef7f2; padding: 10px; border-radius: 8px; }
+
+/* Menyederhanakan form dan kartu admin pada layar ponsel. */
+@media (max-width: 650px) {
+    /* Mengurangi margin tepi halaman admin pada ponsel. */
+    .admin-page { padding: 16px; }
+    /* Menumpuk field form admin menjadi satu kolom. */
+    .admin-form { grid-template-columns: 1fr; }
+    /* Mengecilkan ruang dalam panel agar lebih lega di ponsel. */
+    .admin-card { padding: 16px; }
+    /* Meratakan header admin ke sisi atas saat konten membungkus. */
+    .admin-top { align-items: flex-start; }
+    /* Mengecilkan judul dashboard pada layar ponsel. */
+    .admin-top h1 { font-size: 26px; }
+    /* Mengizinkan kontrol satu baris admin turun jika ruang terbatas. */
+    .admin-baris { flex-wrap: wrap; }
+    /* Menentukan jumlah kolom galeri admin sesuai ruang tersedia. */
+    .admin-gallery { grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }
+    /* Memindahkan pesan error ke baris baru agar tidak mendesak tombol. */
+    .admin-error { display: block; margin: 8px 0 0; }
+}
+
+/* Mengurangi padding dan ukuran tombol pada layar sangat kecil. */
+@media (max-width: 400px) {
+    /* Menghemat ruang tepi pada perangkat yang sangat kecil. */
+    .admin-page { padding: 12px; }
+    /* Mengurangi padding panel dashboard pada layar sangat kecil. */
+    .admin-card { padding: 12px; }
+    /* Memadatkan tombol sekunder agar muat di header kecil. */
+    .btn-garis { padding: 8px 12px; }
+    /* Merapatkan jarak antar-tab admin pada layar sempit. */
+    .admin-tabs { gap: 6px; }
+    /* Mengurangi padding tombol tab tanpa mengubah fungsinya. */
+    .admin-tabs button { padding: 8px 12px; }
+}

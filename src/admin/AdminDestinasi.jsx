@@ -128,7 +128,7 @@ export default function AdminDestinasi() {
         </div>
       </form>
 
-      <div className="admin-card admin-tabel">
+      <div className="admin-card admin-tabel admin-tabel--wide">
         <h2>Daftar Destinasi ({daftar.length})</h2>
         <table>
           <thead>

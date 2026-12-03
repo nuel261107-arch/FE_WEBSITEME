@@ -19,7 +19,7 @@ export default function AdminReview() {
   }
 
   return (
-    <div className="admin-card admin-tabel">
+    <div className="admin-card admin-tabel admin-tabel--wide">
       <h2>Review ({daftar.length})</h2>
 
       {daftar.length === 0 && <p>Belum ada review.</p>}
